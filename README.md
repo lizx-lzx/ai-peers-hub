@@ -2,6 +2,11 @@
 
 让本机已登录个人订阅的 **Antigravity（Gemini）**、**Claude Code（Claude）** 与 **Codex（GPT）** 在任意一个主窗口里**零额外 API 费用对称互调协作**，并自带三层实时可视化：**三端内嵌 MCP Apps 纸飞机卡片** + **Claude Code 终端实时卡片插件** + **本机独立网页看板**。
 
+> **让你的 AI 直接帮你装（推荐）**
+> 本仓库内置了面向 AI 的接入说明 [AGENTS.md](AGENTS.md)。直接把下面这句话发给你的 Claude Code、Codex 或 Antigravity，它会自动检查本机 CLI 环境、克隆到稳定目录并完成配置与自检：
+>
+> `请先阅读 https://github.com/lizx-lzx/ai-peers-hub 里的 README.md 和 AGENTS.md，帮我检查本机环境并安装配置好这套三端协作工具，最后跑完验证告诉我结果。`
+
 ```mermaid
 flowchart LR
     A["任意主窗口<br/>Antigravity / Claude Code / Codex"] -->|"ask_* 只读 / run_* 改文件<br/>可选 session_id 多轮续聊"| B["本机 MCP 调度器<br/>peers.py"]
@@ -52,6 +57,7 @@ flowchart LR
 | 位置 | 放什么 | 给 |
 |---|---|---|
 | `安装与同步.sh` | 一键初始化环境、登记三端 MCP 并更新安装 Claude 终端插件 | 一键安装与同步 |
+| `AGENTS.md` | 面向 AI Agent 的自动阅读、安全安装、环境变量与验收指南 | |
 | `README.md` | 架构说明、目录骨架、安装与维护说明 | |
 | `LICENSE` | MIT 开源协议 | |
 | `THIRD_PARTY_NOTICES.md` | 第三方开源依赖声明 | |
