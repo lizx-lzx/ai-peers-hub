@@ -1,0 +1,1 @@
+{ "name": "peers-card", "version": "0.3.0", "description": "在终端输入框上方用文字卡片实时显示 workbench-peers 协作过程", "types": "./types/index.d.ts" }

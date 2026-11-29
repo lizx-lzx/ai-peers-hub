@@ -1,0 +1,5 @@
+{
+  "name": "li-workbench",
+  "owner": { "name": "li" },
+  "plugins": [{ "name": "peers-card", "source": "./" }]
+}
