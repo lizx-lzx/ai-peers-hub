@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1120" height="512" viewBox="0 0 1120 512" role="img" aria-labelledby="title desc">
+  <title id="title">三个 AI，一个窗口</title>
+  <desc id="desc">Claude Code 同时向 Codex 和 Gemini 分派任务，两路结果汇回原窗口。打开 30 秒互动演示。</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; text-anchor: middle }
+    .label { font-weight: 600; font-size: 32px }
+    @media (max-width: 480px) {
+      .label { font-size: 38px }
+      .play { transform: translate(560px, 451px) scale(1.25) }
+    }
+    .signal { stroke-dasharray: 34 480; stroke-dashoffset: -150; animation: send 3.6s cubic-bezier(.35,.02,.6,1) infinite }
+    .answer { stroke-dasharray: 22 480; stroke-dashoffset: -250; animation: reply 3.6s cubic-bezier(.35,.02,.6,1) infinite }
+    .orbit { animation: turn 14s linear infinite }
+    .counter { animation: turn 10s linear infinite reverse }
+    .pulse { animation: glow 3.6s ease-in-out infinite }
+    @keyframes send { 0%, 4% { stroke-dashoffset: 42 } 42%, 100% { stroke-dashoffset: -412 } }
+    @keyframes reply { 0%, 46% { stroke-dashoffset: -412 } 90%, 100% { stroke-dashoffset: 34 } }
+    @keyframes turn { to { transform: rotate(360deg) } }
+    @keyframes glow { 0%, 70%, 100% { opacity: .5 } 30%, 42% { opacity: 1 } }
+    @media (prefers-reduced-motion: reduce) {
+      .signal, .answer, .orbit, .counter, .pulse { animation: none }
+    }
+  </style>
+  <defs>
+    <clipPath id="edge"><rect width="1120" height="512" rx="22"/></clipPath>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="11" cy="11" r=".92" fill="#c5e2ff" opacity=".13"/>
+    </pattern>
+    <radialGradient id="mint"><stop stop-color="#00f0ac" stop-opacity=".62"/><stop offset=".44" stop-color="#02b98e" stop-opacity=".16"/><stop offset="1" stop-color="#08806f" stop-opacity="0"/></radialGradient>
+    <radialGradient id="amber"><stop stop-color="#ff844c" stop-opacity=".75"/><stop offset=".48" stop-color="#ff7738" stop-opacity=".17"/><stop offset="1" stop-color="#cc512f" stop-opacity="0"/></radialGradient>
+    <radialGradient id="blue"><stop stop-color="#598bff" stop-opacity=".84"/><stop offset=".43" stop-color="#3870fc" stop-opacity=".21"/><stop offset="1" stop-color="#3369e1" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glass" cx=".38" cy=".27" r=".76">
+      <stop stop-color="#050c17" stop-opacity=".39"/><stop offset=".6" stop-color="#050a13" stop-opacity=".97"/><stop offset=".85" stop-color="#040812" stop-opacity=".92"/><stop offset="1" stop-color="#09121b" stop-opacity=".31"/>
+    </radialGradient>
+    <linearGradient id="button" x2="0" y2="1">
+      <stop stop-color="#263042"/><stop offset="1" stop-color="#131b28"/>
+    </linearGradient>
+    <filter id="bloom" x="-70%" y="-70%" width="240%" height="240%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+    <filter id="shine" x="-35%" y="-70%" width="170%" height="240%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <path id="outbound" d="M0 0 C140 -118 224 80 372 0"/>
+    <path id="inbound" d="M0 0 C122 114 220 -77 372 0"/>
+    <g id="cable" fill="none" stroke="currentColor" stroke-linecap="round">
+      <g opacity=".38" stroke-width="1.2">
+        <path d="M0 0 C113 -134 237 98 372 0 M0 0 C117 -111 239 85 372 0 M0 0 C132 -74 252 61 372 0 M0 0 C156 -36 232 40 372 0"/>
+        <path d="M0 0 C136 142 212 -84 372 0 M0 0 C133 117 245 -56 372 0 M0 0 C140 71 238 -56 372 0 M0 0 C141 49 245 -40 372 0"/>
+        <path d="M0 0 C118 -11 251 2 372 0 M0 0 C124 20 246 -21 372 0" stroke-dasharray="1 7" stroke-width="2"/>
+      </g>
+      <use xlink:href="#outbound" stroke-width="2" opacity=".91"/>
+      <use xlink:href="#inbound" stroke-width="1.8" opacity=".87"/>
+      <g stroke-width="9" filter="url(#shine)">
+        <use xlink:href="#outbound" class="signal"/>
+        <use xlink:href="#inbound" class="answer"/>
+      </g>
+      <g stroke="#f3fffe" stroke-width="3.2">
+        <use xlink:href="#outbound" class="signal"/>
+        <use xlink:href="#inbound" class="answer"/>
+      </g>
+    </g>
+    <g id="node" stroke="currentColor">
+      <circle class="pulse" r="69" fill="none" stroke-width="14" filter="url(#bloom)"/>
+      <circle r="68" fill="url(#glass)" stroke-width="1.8"/>
+      <circle r="80" fill="none" stroke-opacity=".6" stroke-dasharray="161 18 105 26 118 75" class="counter"/>
+      <circle r="88" fill="none" stroke-opacity=".4" stroke-dasharray="58 203 125 165" class="orbit"/>
+    </g>
+    <path id="codex" d="M-26 -21 L-5 0 -26 21 M3 21 H30" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" fill="none"/>
+    <path id="gemini" d="M0 -40 Q4 -5 40 0 Q5 5 0 40 Q-4 5 -40 0 Q-5 -5 0 -40Z" fill="currentColor"/>
+    <g id="claude" stroke="currentColor" stroke-width="8.5" stroke-linecap="round">
+      <path d="M0 -44 V44 M-44 0 H44 M-20 -35 L20 35 M-35 20 L35 -20 M-20 35 L20 -35 M-35 -20 L35 20"/>
+    </g>
+  </defs>
+  <g clip-path="url(#edge)">
+    <rect width="1120" height="512" fill="#040810"/>
+    <ellipse cx="112" cy="230" rx="475" ry="316" fill="url(#mint)" opacity=".46"/>
+    <ellipse cx="1010" cy="234" rx="475" ry="320" fill="url(#blue)" opacity=".55"/>
+    <ellipse cx="560" cy="229" rx="325" ry="248" fill="url(#amber)"/>
+    <rect width="1120" height="512" fill="url(#dots)"/>
+    <g transform="translate(560 228)">
+      <use xlink:href="#cable" color="#42f4c3" transform="scale(-1 1)"/>
+      <use xlink:href="#cable" color="#83b3ff" transform="scale(1 -1)"/>
+      <g transform="translate(-372)" color="#43f6c2">
+        <circle r="160" fill="url(#mint)"/>
+        <use xlink:href="#node"/>
+        <use xlink:href="#codex" filter="url(#bloom)"/>
+        <use xlink:href="#codex" color="#76ffda"/>
+      </g>
+      <g color="#ff995c">
+        <circle r="85" fill="none" stroke="#ff7732" stroke-width="18" filter="url(#bloom)"/>
+        <circle r="85" fill="url(#glass)" stroke="#ffb582" stroke-width="2"/>
+        <circle r="97" fill="none" stroke="#ff9b63" stroke-opacity=".78" stroke-dasharray="165 43 215 20 135 32" class="orbit"/>
+        <circle r="107" fill="none" stroke="#ff9b63" stroke-opacity=".54" stroke-dasharray="285 33 88 24 154 88" class="counter"/>
+        <circle r="116" fill="none" stroke="#ff9b63" stroke-opacity=".27" stroke-dasharray="139 201 193 196" class="orbit"/>
+        <use xlink:href="#claude" filter="url(#bloom)"/>
+        <use xlink:href="#claude" color="#ffb78e"/>
+      </g>
+      <g transform="translate(372)" color="#699bff">
+        <circle r="160" fill="url(#blue)"/>
+        <use xlink:href="#node"/>
+        <use xlink:href="#gemini" filter="url(#bloom)"/>
+        <use xlink:href="#gemini" color="#a4caff"/>
+      </g>
+    </g>
+    <text x="560" y="78" font-weight="700" font-size="56" letter-spacing="-1" fill="#fff">三个 AI，<tspan fill="#79ffcf">一个窗口</tspan></text>
+    <g class="label">
+      <text x="188" y="382" fill="#75fbd2">Codex</text>
+      <text x="560" y="382" fill="#ffb588">Claude Code</text>
+      <text x="932" y="382" fill="#a3c9ff">Gemini</text>
+    </g>
+    <g class="play" transform="translate(560 451)">
+      <rect x="-142" y="-31" width="284" height="62" rx="31" fill="url(#button)" stroke="#596a82" stroke-width="1.5"/>
+      <path d="M-102 -11 L-102 11 Q-102 14 -99 12 L-81 1.8 Q-78 0 -81 -1.8 L-99 -12 Q-102 -14 -102 -11" fill="#87ffda"/>
+      <text x="17" y="10" font-size="27" font-weight="600" fill="#f8fbff">30 秒互动演示</text>
+    </g>
+  </g>
+</svg>
