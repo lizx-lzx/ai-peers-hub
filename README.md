@@ -1,20 +1,20 @@
-# AI Peers Hub · 三端协作
+# 三端协作
 
-在 **Claude Code**、**Codex** 或 **Antigravity（Gemini）** 里，直接请另外两家分头干活。进度和结果都回到当前对话，不用在三个窗口之间来回传话。
+**AI Peers Hub** 把 Claude Code、Codex 和 Antigravity（Gemini）接在一起。你在任意一个窗口分派任务，另外两家的进度和结果都回到这里。
 
 [![三个 AI，一个窗口。点击观看 30 秒互动演示：Claude Code 把任务分给 Codex 和 Gemini，两边的结果回到原对话。](docs/preview.svg)](https://lizx-lzx.github.io/ai-peers-hub/)
 
 **[免安装体验](https://lizx-lzx.github.io/ai-peers-hub/)**　·　[安装到本机](#安装)
 
-## 4 份答卷，真有 4 个人报名吗？
+## 4 份答卷，几个人报名？
 
 在 Claude Code 里说：
 
 > 让 Codex 查统计代码，Gemini 核对原始答卷。先别改文件。
 
-**Codex** 查到，代码把每份答卷都算作一个人。学员 A12 换了场次，交了两次答卷，结果被算了两次。
+**Codex** 查到，代码按答卷份数统计人数。学员 A12 换了场次又交了一份，一个人算成了两个。
 
-**Gemini** 核对了名单：有两个人都叫林舟。如果直接按姓名去重，又会把这两个人算成一个。
+**Gemini** 发现，名单上有两位林舟。按姓名去重，又会把两个人算成一个。
 
 在同一个窗口接着说：
 
