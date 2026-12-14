@@ -1,10 +1,10 @@
 # 三端协作
 
-**AI Peers Hub** 把 Claude Code、Codex 和 Antigravity（Gemini）接在一起。你在任意一个窗口分派任务，另外两家的进度和结果都回到这里。
+**三个 AI，一个窗口。** AI Peers Hub 把 Claude Code、Codex 和 Antigravity（Gemini）接在一起。你在任意一个窗口分派任务，另外两家的进度和结果都回到这里。
 
-[![三个 AI，一个窗口。点击观看 30 秒互动演示：Claude Code 把任务分给 Codex 和 Gemini，两边的结果回到原对话。](docs/preview.svg)](https://lizx-lzx.github.io/ai-peers-hub/)
+https://github.com/user-attachments/assets/5f935db7-7311-4b85-beb5-5e4748311706
 
-**[免安装体验](https://lizx-lzx.github.io/ai-peers-hub/)**　·　[安装到本机](#安装)
+[安装到本机](#安装)　·　[打开互动版 ↗](https://lizx-lzx.github.io/ai-peers-hub/)
 
 ## 4 份答卷，几个人报名？
 
@@ -22,7 +22,7 @@
 
 复核结果回到原来的对话：**3 人报名，上午 1 人，下午 2 人。**
 
-在[互动演示](https://lizx-lzx.github.io/ai-peers-hub/)里，你可以切换对话卡片、Claude 终端和协作看板，查看每一步。演示使用示例答卷，不会调用你的 AI 账号。
+想看每一步，可以在互动版里切换对话卡片、Claude 终端和协作看板。演示使用示例答卷，无需安装，也不会调用你的 AI 账号。
 
 ## 安装
 
@@ -84,7 +84,7 @@ chmod +x 安装与同步.sh 打开协作看板.command
 | `peer_app.html` | 三端共用的纸飞机内嵌协作卡片与历史面板 | 三端内嵌卡片 |
 | `board.py` | 本机独立三方协作网页看板服务（`127.0.0.1:18765`） | 本地协作看板 |
 | `打开协作看板.command` | macOS 双击打开本地网页看板的小窗启动器 | 本地协作看板 |
-| [`docs/`](docs/) | 互动演示、配乐和介绍页动图 | GitHub Pages |
+| [`docs/`](docs/) | 互动演示、配乐和光轨动图 | GitHub Pages |
 
 ### Claude Code 终端插件
 
